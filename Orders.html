@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEDDICAS - HISTORY</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Google Fonts (Plus Jakarta Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Custom Style CSS -->
+    <link rel="stylesheet" href="assets/style css/riwayat.css">
+</head>
+<body>
+        <!-- HEADER (DARK CONTAINER) -->
+            <div class="top-container">
+
+                <div class="nav">
+                    <div class="logo">
+                        <i class='bx bxl-codepen'></i>
+                        <a href="#">MEDDICAS</a>
+                    </div>
+
+                    <div class="nav-links">
+                        <a href="Dashboard-User.html">Dashboard</a>
+                        <a href="Orders.html">Orders</a>
+                        <a href="#"></a>
+                        <a href="riwayat.html">History</a>
+                        <a href="Settings.html">Settings</a>
+                    </div>
+
+                    <div class="right-section">
+                        <i class='bx bx-bell'></i>
+                        <i class='bx bx-search'></i>
+
+                        <div class="profile">
+                            <div class="info">
+                                <img src="assets/img/sulis.jpeg">
+                                <div>
+                                    <a href="#">Sulis</a>
+                                    <p>Data Scientist</p>
+                                </div>
+                            </div>
+                            <i class='bx bx-chevron-down'></i>
+                        </div>
+                    </div>
+
+                </div>           
+            </div>
+        </header>
+
+    <!-- flex-grow memastikan elemen ini mengambil sisa tinggi layar. items-center & justify-center menempatkan konten tepat di tengah -->
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-8">
+
+        <div class="bg-white rounded-2xl shadow-xl border border-gray-100 p-8 sm:p-10 w-full max-w-4xl transform transition-all duration-300 hover:shadow-2xl">
+            
+            <!-- Header Form -->
+            <div class="mb-8 border-b border-gray-100 pb-5">
+                <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">Formulir Pengambilan Obat</h1>
+                <p class="text-gray-500 text-sm sm:text-base">Silakan periksa kembali data pasien sebelum mengunggah resep dan melakukan konfirmasi pengambilan.</p>
+            </div>
+
+            <form action="#" method="POST" id="orderForm">
+                <!-- Info Pasien -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <!-- Field Nama -->
+                    <div>
+                        <label for="nama_pasien" class="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">NAMA PASIEN</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa-regular fa-user text-gray-400"></i>
+                            </div>
+                            <input type="text" id="nama_pasien" name="nama_pasien" value="Sulistiyani" 
+                                class="w-full bg-gray-50 border border-gray-200 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block pl-10 p-3 outline-none cursor-not-allowed"
+                                readonly>
+                        </div>
+                    </div>
+
+                    <!-- Field NIP -->
+                    <div>
+                        <label for="nip_pasien" class="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">NIP (NOMOR INDUK PASIEN)</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa-regular fa-id-card text-gray-400"></i>
+                            </div>
+                            <input type="text" id="nip_pasien" name="nip_pasien" value="P014072020601" 
+                                class="w-full bg-gray-50 border border-gray-200 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block pl-10 p-3 outline-none cursor-not-allowed"
+                                readonly>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-6 mb-8">
+                    <!-- Peringatan -->
+                    <div class="flex items-start gap-4 mb-5">
+                        <div class="text-amber-500 bg-amber-100 p-2 rounded-full mt-1">
+                            <i class="fa-solid fa-file-prescription text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-gray-900">Butuh Obat?</h3>
+                            <p class="text-xs text-gray-600 mt-1 leading-relaxed">Silahkan upload resep anda di sini agar obat dapat di proses</p>
+                        </div>
+                    </div>
+
+                    <!-- Area Drop / Upload -->
+                    <div id="dropZone" class="upload-area border-2 border-dashed border-gray-300 rounded-xl bg-white cursor-pointer group relative h-40 flex flex-col items-center justify-center text-center px-4 overflow-hidden">
+                        <input type="file" id="resep_upload" name="resep_upload" accept=".jpg,.jpeg,.png,.pdf" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+                        
+                        <!-- Konten saat belum ada file -->
+                        <div id="uploadPlaceholder" class="flex flex-col items-center justify-center pointer-events-none">
+                            <div class="text-gray-400 group-hover:text-blue-500 transition-colors mb-3">
+                                <i class="fa-solid fa-cloud-arrow-up text-3xl"></i>
+                            </div>
+                            <p class="text-sm font-semibold text-gray-700">Upload Resep Anda Di Sini</p>
+                            <p class="text-[11px] font-medium text-gray-400 mt-2 uppercase tracking-widest bg-gray-50 px-3 py-1 rounded-full border border-gray-100">Format: JPG, PNG, atau PDF (Maks. 5MB)</p>
+                        </div>
+
+                        <!-- Konten saat file terpilih (disembunyikan secara default) -->
+                        <div id="fileInfo" class="hidden flex-col items-center justify-center w-full z-20 pointer-events-none">
+                            <div class="text-green-500 mb-2">
+                                <i class="fa-solid fa-circle-check text-3xl"></i>
+                            </div>
+                            <p id="fileName" class="text-sm font-bold text-gray-800 truncate w-[80%] text-center">nama_file.jpg</p>
+                            <p class="text-xs text-blue-500 font-medium mt-1">Klik untuk mengganti file</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-end pt-4 border-t border-gray-100">
+                    <button type="submit" id="submitBtn" class="bg-[#0f172a] hover:bg-[#1e293b] text-white text-sm font-semibold py-3 px-8 rounded-xl transition-all duration-200 flex items-center gap-2 shadow-md hover:shadow-lg focus:ring-4 focus:ring-slate-300 focus:outline-none">
+                        <i class="fa-solid fa-check"></i>
+                        Konfirmasi Pengiriman
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </main>
+
+    <script src="assets/javascript/Orders.js"></script>
+</body>
+</html>
